@@ -1,4 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dcode Media | Online Design & Development Course</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Manrope:wght@400;700&display=swap');
 :root{--b:#263c8b;--d:#14215a;--y:#ffc61a;--s:#f3f5fc}
@@ -8,7 +9,7 @@ nav{position:sticky;top:0;z-index:9;background:#fff;display:flex;flex-wrap:wrap;
 .brand{display:flex;gap:10px;align-items:center}.brand img:first-child{height:40px}.brand img+img{height:24px}
 nav button,.tab{border:0;background:none;font:700 .95rem Manrope;color:var(--d);padding:8px 10px;cursor:pointer;border-bottom:3px solid transparent}
 .on{border-color:var(--y)!important;color:var(--b)!important}
-.view{display:none}.view.show{display:block;animation:up .6s}
+.view{scroll-margin-top:110px}html{scroll-behavior:smooth}
 section{padding:56px 5%;max-width:1100px;margin:auto}
 .hero{background:var(--b);color:#fff;display:flex;flex-wrap:wrap;gap:32px;align-items:center;padding:64px max(5%,calc((100% - 1000px)/2));overflow:hidden}
 .hero>div{flex:1 1 300px}h1{font-size:clamp(2rem,6vw,3.4rem);margin-bottom:16px}
@@ -30,11 +31,14 @@ dialog{margin:auto;border:0;border-top:6px solid var(--y);border-radius:14px;pad
 input,select{width:100%;padding:11px;margin-top:10px;border:1px solid #bbc;border-radius:8px;font:1rem Manrope}
 @keyframes up{from{opacity:0;transform:translateY(24px)}}@keyframes float{50%{transform:translateY(-16px)}}@keyframes pulse{50%{transform:scale(1.06)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 18px}.chips span{display:flex;align-items:center;gap:5px;background:#fff;border-radius:20px;padding:3px 10px;font-size:.8rem;font-weight:700}.chips img{width:18px;height:18px}
+s{color:#778;margin-right:10px;font-size:1.1rem}footer i{margin-right:6px}#social a{display:inline-grid;place-items:center;width:44px;height:44px;margin:12px 6px;border-radius:50%;background:var(--y);color:var(--d);font-size:1.2rem}#social i{margin:0}
+.wa{position:fixed;right:18px;bottom:18px;z-index:20;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-size:2rem;box-shadow:0 4px 14px #0005;animation:pulse 2s infinite}
 </style></head><body>
 <nav><div class="brand"><img src="data:image/png;base64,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" alt="Dcode Media logo"><img src="data:image/png;base64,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" alt="Dcode Media"></div><div id="menu"></div></nav>
 
-<main class="view show" id="Home"><div class="hero"><div>
-<span class="badge">💯 Online training</span><h1>Professional Online Design and Development Course</h1><p>Veetla irundhe design kathukonga, real projects pannunga.</p>
+<main class="view" id="Home"><div class="hero"><div>
+<span class="badge">💯 Online training</span><h1>Professional Online Design and Development Course</h1><p>Learn design from home with Tamil online classes and work on real projects.</p>
 <button class="btn" onclick="go('Course')">Explore Course</button><button class="btn line" onclick="ask()">Enquiry</button></div>
 <div><svg class="art" viewBox="0 0 400 320" aria-label="Designer at work illustration">
 <circle cx="200" cy="160" r="140" fill="#ffc61a"/>
@@ -42,7 +46,7 @@ input,select{width:100%;padding:11px;margin-top:10px;border:1px solid #bbc;borde
 <rect x="100" y="195" width="200" height="112" rx="10" fill="#14215a"/><path d="M200 232l18 10v20l-18 10-18-10v-20z" fill="#ffc61a"/><rect x="70" y="304" width="260" height="12" rx="6" fill="#fff"/>
 <g class="f"><rect x="18" y="60" width="86" height="66" rx="8" fill="#fff"/><path d="M28 112C45 55 75 130 94 74" stroke="#263c8b" stroke-width="4" fill="none"/><rect x="292" y="70" width="90" height="54" rx="8" fill="#fff"/><text x="337" y="106" text-anchor="middle" font-size="26" font-weight="800" fill="#263c8b">&lt;/&gt;</text></g></svg></div></div></main>
 
-<main class="view" id="About"><section><h2>About Dcode Media</h2><p>Dcode Media oru online design and development institute. Beginners-um easy-aa purinjikira maadhiri practical training kudukkurom.</p></section>
+<main class="view" id="About"><section><h2>About Dcode Media</h2><p>Dcode Media is a Coimbatore-based online design and development institute. You learn live, in Tamil, from experienced trainers who guide you step by step. Our industry-based syllabus covers graphic design, UI/UX, web development and digital marketing through practical projects, so you build a portfolio and the confidence to start a job or freelance career.</p></section>
 <section><h2>Benefits</h2><div class="grid" id="ben"></div></section></main>
 
 <main class="view" id="Course"><section><h2>Courses and fees</h2><div class="grid" id="cards"></div></section>
@@ -50,37 +54,43 @@ input,select{width:100%;padding:11px;margin-top:10px;border:1px solid #bbc;borde
 
 <main class="view" id="Design Tips"><section><h2>Design Tips</h2><div class="grid" id="vids"></div></section></main>
 
-<main class="view" id="Portfolio"><section><h2>Student work</h2><div class="grid" id="work"></div><a class="btn" id="be" target="_blank" rel="noopener">Behance-la paarunga</a></section></main>
+<main class="view" id="Portfolio"><section><h2>Student work</h2><div class="grid" id="work"></div><a class="btn" id="be" target="_blank" rel="noopener">View on Behance</a></section></main>
 
+<a class="wa" id="wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
 <footer><h3>Dcode Media</h3><p id="contact"></p><p id="social"></p></footer>
-<dialog id="dlg"><h3>Enquiry</h3><form id="form"><input name="n" placeholder="Name" required><select name="c" id="sel" required><option value="">Course select pannunga</option></select><input name="l" placeholder="Location" required><input name="m" type="tel" pattern="[0-9]{10}" placeholder="Mobile number (10 digits)" required><button class="btn">WhatsApp-la anuppunga</button><button type="button" class="btn line" style="color:var(--d)" onclick="dlg.close()">Close</button></form></dialog>
+<dialog id="dlg"><h3>Enquiry</h3><form id="form"><input name="n" placeholder="Name" required><select name="c" id="sel" required><option value="">Select course</option></select><input name="l" placeholder="Location" required><input name="m" type="tel" pattern="[0-9]{10}" placeholder="Mobile number (10 digits)" required><button class="btn">Send on WhatsApp</button><button type="button" class="btn line" style="color:var(--d)" onclick="dlg.close()">Close</button></form></dialog>
 <script>
 /* ===== UNGA DETAILS INGA MAATHUNGA ===== */
-const WHATSAPP="919999999999", PHONE="+91 99999 99999", EMAIL="info@example.com";
+const WHATSAPP="916380706690", PHONE="+91 63807 06690", EMAIL="ind.shadowcreations@gmail.com", PLACE="Coimbatore, Tamil Nadu";
 const BEHANCE="https://www.behance.net/";
 const SOCIAL={Facebook:"https://facebook.com/",Instagram:"https://instagram.com/",LinkedIn:"https://linkedin.com/"};
 const VIDEOS=[""]; // YouTube video ID, eg: ["abc123XYZ_0"]
 const WORK=["","",""]; // student work image links
-const COURSES=[ // name, logo, fees, about, roadmap
-["Graphic Design","Gd","₹8,000","Logo, poster, branding",["Design basics","Photoshop","Illustrator","Branding project"]],
-["UI/UX Design","UX","₹12,000","App and website design",["User research","Wireframe","Figma prototype","Case study"]],
-["Web Development","</>","₹15,000","HTML, CSS, JavaScript",["HTML","CSS responsive","JavaScript","Live website"]]];
+const COURSES=[ // name, duration, old fees, new fees, topics, tools, roadmap
+["Master Graphic Design","100 days","₹20,000","₹13,500","Branding, packaging, textile, social media","Illustrator,Photoshop,CorelDRAW,InDesign,Firefly,Midjourney",["Design basics, colour and typography","Illustrator and CorelDRAW","Photoshop and InDesign","Branding and packaging","Textile and social media design","AI tools: Firefly and Midjourney","Portfolio and freelancing"]],
+["Master UI/UX and Web Design","120 days","₹40,000","₹25,000","Branding, UX, UI, frontend","Illustrator,Photoshop,Figma,XD,Balsamiq,Miro,HTML,CSS,JavaScript",["Design and branding basics","UX research and user flows (Miro)","Wireframes (Balsamiq)","UI design (Figma, XD)","Prototype and usability testing","HTML, CSS and JavaScript","Case study portfolio"]],
+["Front End Web Development","90 days","₹20,000","₹15,000","Responsive websites and React apps","HTML,CSS,Bootstrap,JavaScript,React",["HTML structure","CSS and responsive layout","Bootstrap","JavaScript basics and DOM","React JS","Live project and hosting"]],
+["Master Digital Marketing","100 days","₹40,000","₹25,000","Branding and marketing","Canva,Photoshop,Illustrator,AI website creation,Google Ads,SEO,Meta Ads,SMO,Affiliate marketing,Email marketing",["Marketing and branding basics","Creatives: Canva, Photoshop, Illustrator","AI website creation","SEO","Google Ads and Meta Ads","Social media optimisation","Affiliate and email marketing"]]];
+const ICON={Photoshop:"photoshop/photoshop-original",Illustrator:"illustrator/illustrator-plain",Figma:"figma/figma-original",XD:"xd/xd-plain",Canva:"canva/canva-original",HTML:"html5/html5-original",CSS:"css3/css3-original",Bootstrap:"bootstrap/bootstrap-original",JavaScript:"javascript/javascript-original",React:"react/react-original"};
+const chips=t=>`<div class="chips">${t.split(',').map(n=>`<span>${ICON[n]?`<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/${ICON[n]}.svg" alt="" onerror="this.remove()">`:''}${n}</span>`).join('')}</div>`;
 /* ======================================= */
 const $=id=>document.getElementById(id), safe=s=>s.replace(/</g,"&lt;");
 const pages=["Home","About","Course","Design Tips","Portfolio"];
-function go(p){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('show',v.id==p));[...menu.children].forEach(b=>b.classList.toggle('on',b.textContent==p));scrollTo(0,0)}
+function go(p){$(p).scrollIntoView()}
 const menu=$('menu'),dlg=$('dlg');
 pages.forEach(p=>{const b=document.createElement('button');b.textContent=p;b.onclick=()=>go(p);menu.append(b)});
 function ask(i){$('sel').value=i===undefined?"":COURSES[i][0];dlg.showModal()}
-function road(i){$('road').innerHTML=COURSES[i][4].map((s,k)=>`<li style="animation-delay:${k*.15}s"><b>Step ${k+1}</b><br>${s}</li>`).join('');[...$('tabs').children].forEach((t,k)=>t.classList.toggle('on',k==i))}
+function road(i){$('road').innerHTML=COURSES[i][6].map((s,k)=>`<li style="animation-delay:${k*.15}s"><b>Step ${k+1}</b><br>${s}</li>`).join('');[...$('tabs').children].forEach((t,k)=>t.classList.toggle('on',k==i))}
 COURSES.forEach((c,i)=>{
-$('cards').innerHTML+=`<div class="card"><div class="pic">${safe(c[1])}</div><h3>${c[0]}</h3><p>${c[3]}</p><p class="fee">${c[2]}</p><button class="btn" onclick="ask(${i})">Enquiry</button><button class="tab" onclick="road(${i});$('map').scrollIntoView({behavior:'smooth'})">Road map</button></div>`;
+$('cards').innerHTML+=`<div class="card"><div class="pic">${["Gd","UX","&lt;/&gt;","DM"][i]}</div><h3>${c[0]}</h3><p>${c[4]}<br>Duration: ${c[1]}</p>${chips(c[5])}<p class="fee"><s>${c[2]}</s>${c[3]}</p><button class="btn" onclick="ask(${i})">Enquiry</button><button class="tab" onclick="road(${i});$('map').scrollIntoView()">Road map</button></div>`;
 $('tabs').innerHTML+=`<button class="tab" onclick="road(${i})">${c[0]}</button>`;$('sel').add(new Option(c[0]))});
-$('ben').innerHTML=["Live online classes","Real project practice","Doubt clearing support","Portfolio guidance"].map(t=>`<div class="card"><h3>${t}</h3></div>`).join('');
-$('vids').innerHTML=VIDEOS.map(v=>v?`<iframe src="https://www.youtube.com/embed/${v}" title="Design tip" allowfullscreen></iframe>`:`<div class="ph">Unga video inga varum</div>`).join('');
+$('ben').innerHTML=["Live online classes","Real project practice","Doubt clearing support","Portfolio guidance","Freelancing training","How to find and win clients"].map(t=>`<div class="card"><h3>${t}</h3></div>`).join('');
+$('vids').innerHTML=VIDEOS.map(v=>v?`<iframe src="https://www.youtube.com/embed/${v}" title="Design tip" allowfullscreen></iframe>`:`<div class="ph">Video coming soon</div>`).join('');
 $('work').innerHTML=WORK.map(w=>`<div class="ph">${w?`<img src="${w}" alt="Student work">`:'Student work'}</div>`).join('');
-$('be').href=BEHANCE;$('contact').textContent=PHONE+" | "+EMAIL;
-$('social').innerHTML=Object.entries(SOCIAL).map(([k,v])=>`<a href="${v}" target="_blank" rel="noopener">${k}</a>`).join('');
+$('be').href=BEHANCE;$('contact').innerHTML=`<a href="tel:+${WHATSAPP}"><i class="fa-solid fa-phone"></i>${PHONE}</a><br><a href="mailto:${EMAIL}"><i class="fa-solid fa-envelope"></i>${EMAIL}</a><br><i class="fa-solid fa-location-dot"></i>${PLACE}`;
+$('wa').href=`https://wa.me/${WHATSAPP}?text=`+encodeURIComponent("Hi Dcode Media, I want to know about your courses.");
+const F={Facebook:"facebook-f",Instagram:"instagram",LinkedIn:"linkedin-in"};
+$('social').innerHTML=Object.entries(SOCIAL).map(([k,v])=>`<a href="${v}" target="_blank" rel="noopener" aria-label="${k}"><i class="fa-brands fa-${F[k]}"></i></a>`).join('');
 $('form').onsubmit=e=>{e.preventDefault();const f=e.target.elements;window.open(`https://wa.me/${WHATSAPP}?text=`+encodeURIComponent(`New enquiry\nName: ${f.n.value}\nCourse: ${f.c.value}\nLocation: ${f.l.value}\nMobile: ${f.m.value}`),'_blank');dlg.close();e.target.reset()};
-go('Home');road(0);
+road(0);
 </script></body></html>
